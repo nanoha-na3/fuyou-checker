@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生フリーランス専用・扶養内チェッカー2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Noto Sans JP', sans-serif; }</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="max-w-md mx-auto min-h-screen bg-white shadow-lg flex flex-col">
+        <header class="bg-blue-400 text-white p-6 rounded-b-3xl shadow-md z-10">
+            <h1 class="text-xl font-bold">扶養内チェッカー 2026</h1>
+            <p>特定扶養親族<br>
+                対象年齢（その年の12月31日時点で19〜22歳）</p>
+        </header>
+
+        <main class="flex-grow p-6 space-y-4">
+            
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <label class="block text-sm font-bold text-gray-600 mb-2">① 今年のバイト給与（額面累計）
+                    <p>※交通費込みの総支給額</p>
+                </label>
+                <div class="flex items-center">
+                    <span class="text-gray-400 mr-2">¥</span>
+                    <input type="number" id="byte-income" placeholder="0" class="w-full text-right text-lg font-bold p-2 bg-gray-50 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <label class="block text-sm font-bold text-gray-600 mb-2">② 業務委託の売上</label>
+                <div class="flex items-center">
+                    <span class="text-gray-400 mr-2">¥</span>
+                    <input type="number" id="freelance-sales" placeholder="0" class="w-full text-right text-lg font-bold p-2 bg-gray-50 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <label class="block text-sm font-bold text-gray-600 mb-2">③ 業務委託の経費</label>
+                <div class="flex items-center">
+                    <span class="text-gray-400 mr-2">¥</span>
+                    <input type="number" id="expenses" placeholder="0" class="w-full text-right text-lg font-bold p-2 bg-gray-50 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                </div>
+                <p class="text-xs text-gray-400 mt-2 text-right">PC代、ソフト代、カフェ代など</p>
+            </div>
+
+        </main>
+
+        <div class="bg-gray-900 text-white p-6 rounded-3xl shadow-2xl space-y-6">
+            
+            <div>
+                <p class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">あといくらバイトできる？</p>
+                <div class="flex items-end justify-between">
+                    <div id="result-byte" class="text-4xl font-bold text-green-400">¥ 0</div>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2">
+                    <div id="progress-byte" class="bg-green-400 h-2.5 rounded-full transition-all duration-500" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-gray-700">
+                <p class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">または、あといくら業務委託で業務できる？</p>
+                <div class="flex items-end justify-between">
+                    <div id="result-freelance" class="text-2xl font-bold text-blue-400">¥ 0</div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">※今のバイト代をキープした場合</p>
+            </div>
+
+            <p id="alert-message" class="text-xs text-center text-gray-400">数値を入力してください</p>
+        </div>
+
+        <div class="p-4 bg-blue-100  rounded-xl border border-indigo-100">
+                <h3 class="text-sm font-bold text-blue-800 mb-2 flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                    ご利用にあたっての注意点
+                </h3>
+                <ul class="text-xs text-blue-800 space-y-2 list-disc pl-5">
+                    <li><strong>最終確認のお願い:</strong> 親御さんが加入している健康保険組合によって細かいルール（月額10.8万円の壁など）が異なる場合があります。ギリギリの金額を攻める場合は、必ずご家族にご確認ください。</li>
+                </ul>
+        </div>
+
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
